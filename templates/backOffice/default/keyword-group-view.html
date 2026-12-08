@@ -1,6 +1,6 @@
 {extends file="admin-layout.tpl"}
 
-{block name="check-resource"}admin.keyword{/block}
+{block name="check-module"}Keyword{/block}
 {block name="check-access"}view{/block}
 
 {block name="page-title"}{intl l='View keyword group associations' d='keyword'}{/block}
@@ -25,7 +25,7 @@
                     </div>
 
                     <div class="col-md-6 actions">
-                        {loop type="auth" name="can_create" role="ADMIN" resource="admin.keyword" access="CREATE"}
+                        {loop type="auth" name="can_create" role="ADMIN" module="Keyword" access="CREATE"}
                             <a class="btn btn-default btn-primary action-btn" title="{intl l='Add a new keyword' d='keyword'}" href="#keyword_creation_dialog" data-toggle="modal">
                                 <span class="glyphicon glyphicon-plus-sign"></span>
                             </a>
@@ -79,7 +79,7 @@
                                     </td>
 
                                     <td>
-                                        {loop type="auth" name="can_change" role="ADMIN" resource="admin.keyword" access="UPDATE"}
+                                        {loop type="auth" name="can_change" role="ADMIN" module="Keyword" access="UPDATE"}
                                         <div class="make-switch switch-small keywordVisibleToggle" data-id="{$ID}"  data-on="success" data-off="danger" data-on-label="<i class='glyphicon glyphicon-ok'></i>" data-off-label="<i class='glyphicon glyphicon-remove'></i>">
                                             <input type="checkbox" class="keywordVisibleToggle" {if $VISIBLE == 1}checked="checked"{/if}>
                                         </div>
@@ -94,7 +94,7 @@
 
                                     <td>
                                         {admin_position_block
-                                        resource="admin.keyword"
+                                        module="Keyword"
                                         access="update"
                                         path={url path='admin/module/Keyword/update-position' keyword_id=$ID keyword_group_id=$keyword_group_id noamp=1}
                                         url_parameter="keyword_id"
@@ -108,11 +108,11 @@
                                         <div class="btn-group">
                                             <a class="btn btn-default btn-xs" title="{intl l='Browse this keyword' d='keyword'}" href="{url path='/admin/module/Keyword/view' keyword_id=$ID}"><i class="glyphicon glyphicon-folder-open"></i></a>
 
-                                            {loop type="auth" name="can_change" role="ADMIN" resource="admin.keyword" access="UPDATE"}
+                                            {loop type="auth" name="can_change" role="ADMIN" module="Keyword" access="UPDATE"}
                                             <a class="btn btn-default btn-xs" title="{intl l='Edit this keyword' d='keyword'}" href="{url path='/admin/module/Keyword/update' keyword_id=$ID}"><i class="glyphicon glyphicon-edit"></i></a>
                                             {/loop}
 
-                                            {loop type="auth" name="can_delete" role="ADMIN" resource="admin.keyword" access="DELETE"}
+                                            {loop type="auth" name="can_delete" role="ADMIN" module="Keyword" access="DELETE"}
                                             <a class="btn btn-default btn-xs keyword-delete" title="{intl l='Delete this keyword' d='keyword'}"  href="#keyword_delete_dialog" data-id="{$ID}" data-toggle="modal"><i class="glyphicon glyphicon-trash"></i></a>
                                             {/loop}
                                         </div>
@@ -127,7 +127,7 @@
                                 <tr>
                                     <td class="message">
                                         <div class="alert alert-info">
-                                            {loop type="auth" name="can_create" role="ADMIN" resource="admin.keyword" access="CREATE"}
+                                            {loop type="auth" name="can_create" role="ADMIN" module="Keyword" access="CREATE"}
                                             {intl l="There is no keywords. To create a new one, click the + button above." d='keyword'}
                                             {/loop}
 

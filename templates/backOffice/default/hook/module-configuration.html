@@ -8,7 +8,7 @@
                     <caption>
                         {intl l="Keyword Groups" d="keyword"}
 
-                        {loop type="auth" name="can_create" role="ADMIN" resource="admin.keyword.group" access="CREATE"}
+                        {loop type="auth" name="can_create" role="ADMIN" module="Keyword" access="CREATE"}
                         <a class="btn btn-default btn-primary action-btn" title="{intl l='Add a new keyword group' d='keyword'}" href="#keyword_group_creation_dialog" data-toggle="modal">
                             <span class="glyphicon glyphicon-plus-sign"></span>
                         </a>
@@ -43,7 +43,7 @@
                         </td>
 
                         <td>
-                            {loop type="auth" name="can_change" role="ADMIN" resource="admin.keyword.group" access="UPDATE"}
+                            {loop type="auth" name="can_change" role="ADMIN" module="Keyword" access="UPDATE"}
                             <div class="make-switch switch-small keywordGroupVisibleToggle" data-id="{$ID}"  data-on="success" data-off="danger" data-on-label="<i class='glyphicon glyphicon-ok'></i>" data-off-label="<i class='glyphicon glyphicon-remove'></i>">
                                 <input type="checkbox" class="keywordGroupVisibleToggle" {if $VISIBLE == 1}checked="checked"{/if}>
                             </div>
@@ -58,7 +58,7 @@
 
                         <td>
                             {admin_position_block
-                            resource="admin.keyword.group"
+                            module="Keyword"
                             access="update"
                             path={url path='admin/module/Keyword/group/update-position' keyword_group_id=$ID}
                             url_parameter="keyword_group_id"
@@ -72,11 +72,11 @@
                             <div class="btn-group">
                                 <a class="btn btn-default btn-xs" title="{intl l='Browse this keyword group' d='keyword'}" href="{url path='/admin/module/Keyword/group/view' keyword_group_id=$ID}"><i class="glyphicon glyphicon-folder-open"></i></a>
 
-                                {loop type="auth" name="can_change" role="ADMIN" resource="admin.keyword.group" access="UPDATE"}
+                                {loop type="auth" name="can_change" role="ADMIN" module="Keyword" access="UPDATE"}
                                 <a class="btn btn-default btn-xs" title="{intl l='Edit this keyword group' d='keyword'}" href="{url path='/admin/module/Keyword/group/update' keyword_group_id=$ID}"><i class="glyphicon glyphicon-edit"></i></a>
                                 {/loop}
 
-                                {loop type="auth" name="can_delete" role="ADMIN" resource="admin.keyword.group" access="DELETE"}
+                                {loop type="auth" name="can_delete" role="ADMIN" module="Keyword" access="DELETE"}
                                 <a class="btn btn-default btn-xs keyword-group-delete" title="{intl l='Delete this keyword group' d='keyword'}"  href="#keyword_group_delete_dialog" data-id="{$ID}" data-toggle="modal"><i class="glyphicon glyphicon-trash"></i></a>
                                 {/loop}
                             </div>
@@ -91,7 +91,7 @@
                     <tr>
                         <td class="message">
                             <div class="alert alert-info">
-                                {loop type="auth" name="can_create" role="ADMIN" resource="admin.keyword.group" access="CREATE"}
+                                {loop type="auth" name="can_create" role="ADMIN" module="Keyword" access="CREATE"}
                                 {intl l="There is no keywords group. To create a new one, click the + button above." d="keyword"}
                                 {/loop}
 

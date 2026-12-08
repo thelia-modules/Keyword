@@ -79,10 +79,25 @@ class KeywordController extends AbstractCrudController
     }
 
     /**
+     * The module declares no admin resource of its own: "admin.keyword" exists in no resource table,
+     * so it could only be granted to the super administrator. Every screen of the module is
+     * guarded by the rights given on the Keyword module in the admin profile, as the module
+     * configuration page already is.
+     */
+    protected function checkAuth($resources, $modules, $accesses)
+    {
+        return parent::checkAuth(array(), array('Keyword'), $accesses);
+    }
+
+    /**
      * @Route("/module/Keyword/view", name="view")
      */
     public function viewAction()
     {
+        if (null !== $response = $this->checkAuth($this->resourceCode, array(), AccessManager::VIEW)) {
+            return $response;
+        }
+
         if (null !== $this->getExistingObject()) {
             $keyword = $this->getExistingObject();
 

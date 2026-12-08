@@ -1,6 +1,6 @@
 {extends file="admin-layout.tpl"}
 
-{block name="check-resource"}admin.keyword{/block}
+{block name="check-module"}Keyword{/block}
 {block name="check-access"}view{/block}
 
 {block name="page-title"}{intl l='View keyword associations' d='keyword'}{/block}
@@ -98,7 +98,7 @@
 
                                         <td>
                                             {admin_position_block
-                                            resource="admin.keyword"
+                                            module="Keyword"
                                             access="update"
                                             path={url path='admin/module/Keyword/folder/update-position' folder_id=$ID keyword_id=$keyword_id noamp=1}
                                             url_parameter="folder_id"
@@ -181,7 +181,7 @@
 
                                         <td>
                                             {admin_position_block
-                                            resource="admin.keyword"
+                                            module="Keyword"
                                             access="update"
                                             path={url path='admin/module/Keyword/content/update-position' content_id=$ID keyword_id=$keyword_id noamp=1}
                                             url_parameter="content_id"
@@ -265,7 +265,7 @@
 
                                         <td>
                                             {admin_position_block
-                                            resource="admin.keyword"
+                                            module="Keyword"
                                             access="update"
                                             path={url path='admin/module/Keyword/category/update-position' category_id=$ID keyword_id=$keyword_id noamp=1}
                                             url_parameter="category_id"
@@ -348,7 +348,7 @@
 
                                         <td>
                                             {admin_position_block
-                                            resource="admin.keyword"
+                                            module="Keyword"
                                             access="update"
                                             path={url path='admin/module/Keyword/product/update-position' product_id=$ID keyword_id=$keyword_id noamp=1}
                                             url_parameter="product_id"
