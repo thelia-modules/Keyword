@@ -5,7 +5,7 @@
     <div class="card-body">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h6 mb-0">{{ 'Keyword Groups'|trans({}, 'keyword') }}</h2>
-            {% if is_granted('CREATE', 'admin.keyword.group') %}
+            {% if is_granted('CREATE', {module: 'Keyword'}) %}
                 <a href="#keyword_group_creation_dialog" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-testid="keyword-group-create">
                     <i class="bi bi-plus-lg" aria-hidden="true"></i> {{ 'Add a new keyword group'|trans({}, 'keyword') }}
                 </a>
@@ -32,7 +32,7 @@
                                 <td><a href="{{ group.view_url }}" title="{{ 'Browse this keyword group'|trans({}, 'keyword') }}">{{ group.title }}</a></td>
                                 <td>{{ group.code }}</td>
                                 <td class="text-center">
-                                    {% if is_granted('UPDATE', 'admin.keyword.group') %}
+                                    {% if is_granted('UPDATE', {module: 'Keyword'}) %}
                                         <a href="{{ group.toggle_url }}" class="btn btn-sm {{ group.visible ? 'btn-success' : 'btn-outline-secondary' }}" title="{{ group.visible ? 'Yes'|trans : 'No'|trans }}">
                                             <i class="bi {{ group.visible ? 'bi-check-lg' : 'bi-x-lg' }}" aria-hidden="true"></i>
                                         </a>
@@ -42,7 +42,7 @@
                                 </td>
                                 <td>
                                     {{ group.position }}
-                                    {% if is_granted('UPDATE', 'admin.keyword.group') %}
+                                    {% if is_granted('UPDATE', {module: 'Keyword'}) %}
                                         <div class="btn-group btn-group-sm ms-2">
                                             <a href="{{ group.position_up_url }}" class="btn btn-outline-secondary" title="{{ 'Move up'|trans({}, 'keyword') }}"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
                                             <a href="{{ group.position_down_url }}" class="btn btn-outline-secondary" title="{{ 'Move down'|trans({}, 'keyword') }}"><i class="bi bi-arrow-down" aria-hidden="true"></i></a>
@@ -52,10 +52,10 @@
                                 <td class="text-end">
                                     <div class="d-inline-flex gap-1">
                                         <a class="btn btn-sm btn-outline-secondary" title="{{ 'Browse this keyword group'|trans({}, 'keyword') }}" href="{{ group.view_url }}"><i class="bi bi-folder2-open" aria-hidden="true"></i></a>
-                                        {% if is_granted('UPDATE', 'admin.keyword.group') %}
+                                        {% if is_granted('UPDATE', {module: 'Keyword'}) %}
                                             <a class="btn btn-sm btn-outline-primary" title="{{ 'Edit this keyword group'|trans({}, 'keyword') }}" href="{{ group.edit_url }}"><i class="bi bi-pencil-square" aria-hidden="true"></i></a>
                                         {% endif %}
-                                        {% if is_granted('DELETE', 'admin.keyword.group') %}
+                                        {% if is_granted('DELETE', {module: 'Keyword'}) %}
                                             <a class="btn btn-sm btn-outline-danger" title="{{ 'Delete this keyword group'|trans({}, 'keyword') }}" href="#keyword_group_delete_dialog" data-bs-toggle="modal" data-keyword-group-id="{{ group.id }}"><i class="bi bi-trash" aria-hidden="true"></i></a>
                                         {% endif %}
                                     </div>
@@ -68,7 +68,7 @@
                         <tr>
                             <td class="message">
                                 <div class="alert alert-info mb-0" data-testid="keyword-group-empty">
-                                    {% if is_granted('CREATE', 'admin.keyword.group') %}
+                                    {% if is_granted('CREATE', {module: 'Keyword'}) %}
                                         {{ 'There is no keywords group. To create a new one, click the + button above.'|trans({}, 'keyword') }}
                                     {% else %}
                                         {{ 'There is no keywords group.'|trans({}, 'keyword') }}
@@ -83,7 +83,7 @@
     </div>
 </div>
 
-{% if is_granted('CREATE', 'admin.keyword.group') %}
+{% if is_granted('CREATE', {module: 'Keyword'}) %}
     {% component 'BoCreateDialog' with {
         id: 'keyword_group_creation_dialog',
         title: 'Create a new keyword group'|trans({}, 'keyword'),
@@ -105,7 +105,7 @@
     {% endcomponent %}
 {% endif %}
 
-{% if is_granted('DELETE', 'admin.keyword.group') %}
+{% if is_granted('DELETE', {module: 'Keyword'}) %}
     {{ component('BoConfirmDialog', {
         id: 'keyword_group_delete_dialog',
         title: 'Delete keyword group'|trans({}, 'keyword'),

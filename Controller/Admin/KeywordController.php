@@ -98,6 +98,17 @@ class KeywordController extends AbstractCrudController
         );
     }
 
+    /**
+     * The module declares no admin resource of its own: "admin.keyword" exists in no
+     * resource table, so it could only be granted to the super administrator. Every
+     * screen of the module is guarded by the rights given on the Keyword module in the
+     * admin profile, as the module configuration page already is.
+     */
+    protected function checkAuth(mixed $resources, mixed $modules, mixed $accesses): ?Response
+    {
+        return parent::checkAuth([], ['Keyword'], $accesses);
+    }
+
     /*
      * The CRUD actions themselves live in AbstractCrudController. PHP attributes are not
      * inherited by Symfony's route loader, so each one is re-declared here as a thin
@@ -153,6 +164,10 @@ class KeywordController extends AbstractCrudController
     #[Route('/module/Keyword/view', name: '.view')]
     public function viewAction(EventDispatcherInterface $dispatcher)
     {
+        if (null !== $response = $this->checkAuth($this->resourceCode, [], AccessManager::VIEW)) {
+            return $response;
+        }
+
         $keyword = $this->getExistingObject();
 
         if (null === $keyword) {
@@ -765,7 +780,7 @@ class KeywordController extends AbstractCrudController
 
         [$previousId, $nextId] = $this->findPreviousNextKeywordIds($keyword);
 
-        $canEditPosition = $this->getSecurityContext()->isGranted(['ADMIN'], ['admin.keyword'], [], [AccessManager::UPDATE]);
+        $canEditPosition = $this->getSecurityContext()->isGranted(['ADMIN'], [], ['Keyword'], [AccessManager::UPDATE]);
 
         return [
             'keyword' => [
