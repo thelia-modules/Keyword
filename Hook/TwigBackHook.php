@@ -167,7 +167,7 @@ class TwigBackHook extends BaseHook
 
         $createForm = null;
 
-        if ($this->securityContext->isGranted(['ADMIN'], ['admin.keyword.group'], [], [AccessManager::CREATE])) {
+        if ($this->securityContext->isGranted(['ADMIN'], [], ['Keyword'], [AccessManager::CREATE])) {
             $createForm = $this->createFormView(KeywordGroupCreationForm::class, KeywordGroupCreationForm::getName(), [
                 'locale' => $locale,
                 'visible' => true,
