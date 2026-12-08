@@ -429,7 +429,7 @@ class KeywordController extends AbstractCrudController
 
         $keywordId = $request->query->get('keyword_id');
 
-        return $this->generateRedirect('/module/Keyword/view?keyword_id=' . $keywordId);
+        return $this->generateRedirect('/admin/module/Keyword/view?keyword_id=' . (int) $keywordId);
     }
 
     /**
